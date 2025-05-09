@@ -1,0 +1,28 @@
+age_label,weeks,vaccine_name,description
+At Birth,0,BCG,Protects against tuberculosis
+At Birth,0,Hepatitis B - Birth dose,Within 24 hours of birth
+At Birth,0,OPV-0,Within 15 days of birth
+6 Weeks,6,OPV-1,Oral Polio Vaccine
+6 Weeks,6,Pentavalent-1,DPT + HepB + Hib first dose
+6 Weeks,6,PCV-1,Pneumococcal Conjugate first dose
+6 Weeks,6,Rotavirus-1,First dose
+6 Weeks,6,IPV-1,Injectable Polio first dose
+10 Weeks,10,OPV-2,Oral Polio Vaccine
+10 Weeks,10,Pentavalent-2,DPT + HepB + Hib second dose
+10 Weeks,10,Rotavirus-2,Second dose
+14 Weeks,14,OPV-3,Oral Polio Vaccine
+14 Weeks,14,Pentavalent-3,DPT + HepB + Hib third dose
+14 Weeks,14,PCV-2,Second dose
+14 Weeks,14,Rotavirus-3,Third dose
+14 Weeks,14,IPV-2,Injectable Polio second dose
+9 Months,39,MR-1,Measles-Rubella first dose
+9 Months,39,JE-1,Japanese Encephalitis
+9 Months,39,Vitamin A-1,First dose
+16-24 Months,70,MR-2,Measles-Rubella second dose
+16-24 Months,70,DPT Booster-1,Diphtheria-Pertussis-Tetanus
+16-24 Months,70,OPV Booster,Oral Polio Vaccine
+16-24 Months,70,JE-2,Japanese Encephalitis second dose
+16-18 Months,72,Vitamin A-2,Second dose
+5-6 Years,260,DPT Booster-2,Second Booster
+10 Years,520,TT,Tetanus
+16 Years,832,TT,Tetanus
