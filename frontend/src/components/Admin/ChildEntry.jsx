@@ -10,15 +10,13 @@ import {
   InputLabel,
   FormControl,
   Alert,
-  Divider,
 } from "@mui/material";
 
 const ChildEntry = () => {
-  const [view, setView] = useState("register"); // "register" or "view"
+  const [view, setView] = useState("register");
   const [formData, setFormData] = useState({});
   const [childList, setChildList] = useState([]);
   const [message, setMessage] = useState("");
-
   const [childId, setChildId] = useState("");
 
   useEffect(() => {
@@ -29,10 +27,24 @@ const ChildEntry = () => {
     }
   }, [view]);
 
-  const generateChildId = () => {
-    const uniqueId = "CHILD_" + Date.now();
-    setChildId(uniqueId);
-  };
+  const generateChildId = async () => {
+  try {
+    const res = await fetch("http://localhost:8080/children/last");
+    const data = await res.json();
+
+    if (res.ok && data && data.id) {
+      const lastId = data.id; // e.g., "CHILD_007"
+      const num = parseInt(lastId.split("_")[1]) + 1;
+      const newId = "CHILD_" + String(num).padStart(3, "0");
+      setChildId(newId);
+    } else {
+      setChildId("CHILD_001");
+    }
+  } catch (err) {
+    console.error("Failed to generate ID:", err);
+    setChildId("CHILD_001"); 
+  }
+};
 
   const handleFormChange = (e) => {
     setFormData((prev) => ({
@@ -51,7 +63,7 @@ const ChildEntry = () => {
     };
 
     try {
-      const res = await fetch("http://localhost:5000/signup", {
+      const res = await fetch("http://localhost:8080/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -72,7 +84,7 @@ const ChildEntry = () => {
 
   const fetchAllChildren = async () => {
     try {
-      const res = await fetch("http://localhost:5000/children");
+      const res = await fetch("http://localhost:8080/children");
       const data = await res.json();
       if (res.ok) {
         setChildList(data);
@@ -114,11 +126,11 @@ const ChildEntry = () => {
           </Typography>
           <form onSubmit={handleSubmit}>
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2 }}>
-              <TextField name="first_name" label="First Name" required fullWidth onChange={handleFormChange} />
-              <TextField name="last_name" label="Last Name" required fullWidth onChange={handleFormChange} />
+              <TextField name="firstName" label="First Name" required fullWidth onChange={handleFormChange} />
+              <TextField name="lastName" label="Last Name" required fullWidth onChange={handleFormChange} />
               <TextField name="age" label="Age" type="number" required fullWidth onChange={handleFormChange} />
               <TextField
-                name="date_of_birth"
+                name="dateOfBirth"
                 label="Date of Birth"
                 type="date"
                 required
@@ -128,12 +140,12 @@ const ChildEntry = () => {
               />
               <FormControl fullWidth required>
                 <InputLabel>Gender</InputLabel>
-                <Select name="gender" onChange={handleFormChange}>
+                <Select name="gender" onChange={handleFormChange} defaultValue="">
                   <MenuItem value="Male">Male</MenuItem>
                   <MenuItem value="Female">Female</MenuItem>
                 </Select>
               </FormControl>
-              <TextField name="guardian_name" label="Parent/Guardian Name" required fullWidth onChange={handleFormChange} />
+              <TextField name="guardianName" label="Parent/Guardian Name" required fullWidth onChange={handleFormChange} />
               <TextField name="email" label="Email" type="email" required fullWidth onChange={handleFormChange} />
               <TextField name="password" label="Password" type="password" required fullWidth onChange={handleFormChange} />
             </Box>
@@ -156,8 +168,7 @@ const ChildEntry = () => {
           </Typography>
           {childList.map((child, index) => (
             <Paper key={index} sx={{ p: 2, mb: 2, borderLeft: "5px solid #3b82f6" }}>
-              <Typography><strong>Child ID:</strong>{child.child_id} </Typography>
-
+              <Typography><strong>Child ID:</strong> {child.child_id}</Typography>
               <Typography><strong>Name:</strong> {child.name}</Typography>
               <Typography><strong>Date of Birth:</strong> {child.date_of_birth}</Typography>
               <Typography><strong>Parent Name:</strong> {child.parent_name}</Typography>

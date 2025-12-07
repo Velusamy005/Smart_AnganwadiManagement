@@ -44,21 +44,20 @@ const LoginPage = () => {
     }
 
     try {
-      const endpoint =
-        role === "Admin"
-          ? "http://127.0.0.1:5000/admin/login"
-          : "http://127.0.0.1:5000/public/login";
+      const endpoint = "http://localhost:8080/api/login";
+
+      const payload = {
+        email: email.trim().toLowerCase(),
+        password,
+        ...(role === "Admin" && { adminid: adminNumber }),
+      };
 
       const res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          email,
-          password,
-          ...(role === "Admin" && { admin_number: adminNumber }),
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
@@ -72,7 +71,7 @@ const LoginPage = () => {
           navigate("/public/dashboard");
         }
       } else {
-        setError(data.error || "Login failed");
+        setError(data || "Login failed");
       }
     } catch (err) {
       console.error("Login error:", err);
@@ -84,14 +83,14 @@ const LoginPage = () => {
     <Box
       sx={{
         minHeight: "100vh",
-        backgroundImage: `url("/assets/child.jpg")`, 
+        backgroundImage: `url("/assets/child.jpg")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
       }}
-    >  
+    >
       <Container
         maxWidth="sm"
         sx={{
@@ -137,7 +136,7 @@ const LoginPage = () => {
           />
         </Box>
 
-        {role === "Admin" && (
+        {/* {role === "Admin" && (
           <Box mb={2}>
             <TextField
               label="Admin Number"
@@ -146,7 +145,7 @@ const LoginPage = () => {
               onChange={(e) => setAdminNumber(e.target.value)}
             />
           </Box>
-        )}
+        )} */}
 
         <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
           <Typography fontWeight="bold" fontSize="18px">
@@ -172,7 +171,7 @@ const LoginPage = () => {
           </Typography>
         )}
         {success && (
-          <Typography color="green" align="center" mb={1}>
+          <Typography color="success.main" align="center" mb={1}>
             {success}
           </Typography>
         )}

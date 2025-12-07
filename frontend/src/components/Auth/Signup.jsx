@@ -11,7 +11,6 @@ import {
   Paper,
   Alert,
 } from "@mui/material";
-import { blue } from "@mui/material/colors";
 
 const Signup = () => {
   const [role, setRole] = useState("Public");
@@ -38,10 +37,11 @@ const Signup = () => {
   };
 
   const handleRoleChange = (e) => {
-    setRole(e.target.value);
+    const selectedRole = e.target.value;
+    setRole(selectedRole);
     setFormData({});
     setMessage("");
-    generateId(e.target.value);
+    generateId(selectedRole);
   };
 
   const handleSubmit = async (e) => {
@@ -50,21 +50,21 @@ const Signup = () => {
     const payload = {
       ...formData,
       role,
-      id: role === "Public" ? childId : adminId,
+      adminId: role === "Public" ? childId : adminId,
     };
 
     try {
-      const res = await fetch("http://localhost:5000/signup", {
+      const res = await fetch("http://localhost:8080/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json();
       if (res.ok) {
         setMessage("Registered successfully!");
       } else {
-        setMessage(data.message || "Registration failed.");
+        const errorText = await res.text();
+        setMessage(errorText || "Registration failed.");
       }
     } catch (err) {
       setMessage("Error connecting to server.");
@@ -89,11 +89,16 @@ const Signup = () => {
           variant="h5"
           gutterBottom
           align="center"
-          sx={{ backgroundColor: "#3ec1ff", fontWeight: "bold", color: "black", padding: 1, borderRadius: 2 }}
+          sx={{
+            backgroundColor: "#3ec1ff",
+            fontWeight: "bold",
+            color: "black",
+            padding: 1,
+            borderRadius: 2,
+          }}
         >
           Sign Up
         </Typography>
-        <br />
 
         <FormControl fullWidth sx={{ mb: 2 }}>
           <InputLabel>Role</InputLabel>
@@ -116,7 +121,6 @@ const Signup = () => {
               <TextField
                 name="last_name"
                 label="Last Name"
-                fullWidth
                 required
                 sx={{ mb: 2, width: "45%" }}
                 onChange={handleChange}
@@ -125,7 +129,6 @@ const Signup = () => {
                 name="age"
                 type="number"
                 label="Age"
-                fullWidth
                 required
                 sx={{ mb: 2, width: "45%", marginRight: 7 }}
                 onChange={handleChange}
@@ -197,10 +200,12 @@ const Signup = () => {
               />
             </>
           )}
+
           <Button variant="contained" color="primary" type="submit" fullWidth sx={{ mt: 1 }}>
             Submit
           </Button>
         </form>
+
         {message && (
           <Alert severity="info" sx={{ mt: 2 }}>
             {message}
